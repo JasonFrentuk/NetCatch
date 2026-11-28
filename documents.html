@@ -1,0 +1,197 @@
+<DOCTYPE html>
+<html>
+<head>
+	<title>Net Catcher</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+	<div style="display: flex; width: 100%; justify-content: center; cursor: pointer;">
+		<h1 id="first">Net</h1>
+		<h1 id="second">Catcher</h1>
+		<h3>Documents</h3>
+	</div>
+<div class="main">
+	<button><a href="./Index.html">Home</a></button>
+	<button><a href="./ThankYou.html">Download</a></button>
+	<button>Demo</button>
+</div>
+<div class="category">
+	<h1>Colors</h1>
+<p>
+The first thing you will notice when you open the app is a prompt saying "Color:". This is a built in way to change colors (or themes) in the app. If you want to, you can just press the enter key to skip this.
+These are some simple themes you can use:
+<p>Colors:</p>
+<ul>
+<li>1. "r" (red)</li>
+<li>2. "b" (blue)</li>
+<li>3. "a" (aqua)</li>
+<li>4. "g" (lime green)</li>
+<li>5. "w" (white)</li>
+<li>6. "dg" (dark green)</li>
+<li>7. "n" (navy blue)</li>
+<li>8. "y" (yellow)</li>
+<li>9. "f" (fuchsia)</li>
+Themes:
+<li>1. "in" (inverted)</li>
+<li>2. "frt" (forest)</li>
+<li>3. "prty" (party)</li>
+<li>4. "vnla" (vanila)</li>
+<l1>5. "grs" (grays)</li>
+</ul>
+<p>And maybe 1 more...</p>
+</p>
+<h1>How to use</h1>
+<p>
+Now the most important question! how do you actually use it?
+This is a list of all the outputs you will see in chronological order:
+<li>1. The first thing you will see after inputing a theme is your IP address, or more specifically, your IPv4 adress.</li>
+<li>2. The subnet adress, which might look like this: "192.168.1.15/24".</li>
+<li>3. A list of all the connections in the subnet, (arp -a) and their MAC addrasses.</li>
+<li>4. The subnet mask.</li>
+<li>5. A list of all the administrators.</li>
+After this, there will be a prompt saying "Scan for live devices?". What this does is scan the subnet and look for computers that are currently online.
+You can press Y (case sensitive) to run, or N (or anything else) to skip.
+Here is an example output:
+<div class="code">
+Scanning subnet for live hosts...
+Host alive: 255.255.1.1
+Host alive: 255.253.1.1
+Host alive: 255.146.1.1
+Host alive: 255.105.1.1
+Scan finished.
+</div>
+This is slow, and can take a few minutes.
+
+Note: There are various ways someone can avoid detection from a scan.
+
+Next, you will see a prompt showing: "nc>_". This is the command prompt for NetCatcher.
+
+<h1>Commands</h1>
+The commands for the netCatcher command prompt include the following:
+<li>1. cal</li>
+cal means Change Alive. cal will change what ip adress the al command checks is responsive. This command is a pair with the al and pr command.
+Example usage:
+<div class="code">
+nc>_ cal
+Enter ip adress:255.255.255.255
+nc>_
+</div>
+<li>2. al</li>
+al means Alive. This command is pair with the cal and pr command. This command will output wheather or not an ip adress on the subnet is responsive.
+<li>3. pr</li>
+pr will print the current ip adress that is selected, for the cal and al commands.
+<li>4. col</li>
+col means Color. This command will change the theme of the console, like on startup.
+Usage:
+<div class="code" style="color: aqua;">
+nc>_col
+Color: a
+nc>_
+</div>
+<li>5. sns</li>
+sns stands for SubNetScan. What this does is scan the subnet and look for computers that are currently online. Note: There are various ways someone can avoid detection from a scan.
+<li>6. ip</li>
+ip will print your current ip adress.
+<li>7. cls</li>
+cls means Clear Screen.
+<li>8. cnct</li>
+cncts means connects, and will show every machine connected to the network (except you) by their ip adress. Note: There are various ways someone can avoid detection from a scan.
+<li>9. desc</li>
+desc means description. Run the description command to see the definitions to any command. First run "desc" in the prompt. Next, In the prompt that says "Command:" simple type in the command you want a description of, and press enter.
+<li>10. consym</li>
+consym (console symbol, or console symbols) changes the characters in the consoles input prompt.
+Example:
+
+<div class="code">
+nc>_consym
+Characters:(nc)-[~]
+(nc)-[~] consym
+Characters:[//]
+[//] consym
+Characters:>_
+>_consym
+Characters:-$-
+-$-
+</div>
+
+To run a command, just type in the prompt the command you want to run (You may be prompted again if the command needs an input) Than press enter.
+</p>
+</div>
+</body>
+</html>
+<style>
+li {
+	color: white;
+}
+ul {
+	color: white;
+}
+body {
+	color: white;
+	font-family: "Inter", sans-serif;
+	background: linear-gradient(#1D1D1D,#222151);
+}
+.code {
+	font-family: monospace;
+    	width: 300px;
+    	height: min-content;
+    	border-radius: 10px;
+    	border: grey 2px solid;
+    	background: #111111;
+    	white-space: break-spaces;
+    	margin-bottom: 20px;
+    	margin-top: 20px;
+	padding: 10px;
+}
+.main {
+	display: flex;
+	height: 100px;
+	justify-content: center;
+	align-items: center;
+	justify-items: center;
+	gap: 15px;
+}
+h3 {
+	color: #00c900;
+}
+p {
+	color: white;
+}
+a {
+	text-decoration: none;
+	color: inherit;
+}
+h1 {
+	color: white;
+}
+#first {
+	text-decoration: underline cyan;
+	font-size: 40px;
+}
+#second {
+	text-decoration: underline navy;
+	font-size: 40px;
+}
+button {
+	font-size: 22px;
+	transition: background 0.5s ease-in-out, width 0.5s ease-in-out, 	border-radius 0.5s ease-in-out, color 0.5s ease-in-out;
+	background: #AAFBFF;
+	width: 165px;
+	height: 55px;
+	color: black;
+	border-radius: 10px;
+	border: 3px solid black;
+	cursor: pointer;
+}
+button:hover {
+	background: #87bdff;
+	width: 180px;
+	color: #171717;
+	border-radius: 14px;
+}
+.category {
+    white-space: pre-line;
+}
+</style>

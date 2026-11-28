@@ -1,0 +1,210 @@
+<DOCTYPE html>
+<html>
+<head>
+	<title>Net Catcher</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+	<div style="display: flex;width: 100%;justify-content: center;cursor: pointer;flex-wrap: wrap;flex-direction: column;align-items: center;">
+		<h1>Thanks for downloading!</h1>
+		<p>You now own Net Catcher version 0.2.</p>
+	</div>
+<div class="main">
+	<button><a href="./Index.html">Home</a></button>
+	<button>Demo</button>
+	<button><a href="./documents.html">Documents</a></button>
+</div>
+<div>
+	<h1>Instructions</h1>
+	<p>1. Find the downloaded file in your file explorer.</p>
+	<p>2. Rename the file from "netCatch_v0.2.txt" to "netCatch_v0.2.bat". You may see a prompt saying "If you change a file name extension, The file might become unusable.", click yes.</p>
+	<p>3. Right click the file and select properties (alt + enter).</p>
+	<p>4. Select the "general" tab at the top.</p>
+	<p>5. Check the "unblock" check box to enable all network features.</p>
+	<p>5. Click "Ok" and than "Apply".</p>
+	<p>5. Double click the file to use.</p>
+</div>
+</body>
+</html>
+<style>
+body {
+	font-family: "Inter", sans-serif;
+	background: linear-gradient(#1D1D1D,#222151);
+}
+p {
+	transition: text-shadow 0.5s ease-in-out;
+	color: white;
+	cursor: pointer;
+}
+p:hover {
+	text-shadow:
+	  -2px 2px 4px aqua,
+	  -3px 3px 5px aqua,
+	  -4px 4px 6px aqua;
+}
+h1 {
+	color: white;
+	text-align: center;
+}
+.main {
+	display: flex;
+	height: 100px;
+	justify-content: center;
+	align-items: center;
+	justify-items: center;
+	gap: 15px;
+}
+button {
+	font-size: 22px;
+	transition: background 0.5s ease-in-out, width 0.5s ease-in-out, border-radius 0.5s ease-in-out, color 0.5s ease-in-out;
+	background: #AAFBFF;
+	width: 165px;
+	height: 55px;
+	color: black;
+	border-radius: 10px;
+	border: 3px solid black;
+	cursor: pointer;
+}
+button:hover {
+	background: #87bdff;
+	width: 180px;
+	color: #171717;
+	border-radius: 14px;
+}
+a {
+	text-decoration: none;
+	color: inherit;
+}
+</style>
+<script>
+const content = 
+`
+@echo off
+title Net Catch v0.2
+color 0f
+setlocal enabledelayedexpansion
+
+set /p userInput=Color: 
+
+if /i "!userInput!"=="r" (
+	color 0C
+)
+if /i "!userInput!"=="g" (
+	color 0A
+)
+if /i "!userInput!"=="b" (
+	color 09
+)
+if /i "!userInput!"=="a" (
+	color 0B
+)
+if /i "!userInput!"=="w" (
+	color 0f
+)
+if /i "!userInput!"=="dg" (
+	color 02
+)
+if /i "!userInput!"=="n" (
+	color 01
+)
+if /i "!userInput!"=="y" (
+	color 0E
+)
+
+::Specials :D
+if /i "!userInput!"=="in" (
+	color F0
+)
+if /i "!userInput!"=="frt" (
+	color 72
+)
+if /i "!userInput!"=="prty" (
+	color DB
+)
+if /i "!userInput!"=="vnla" (
+	color E8
+)
+if /i "!userInput!"=="incg" (
+	color EF
+)
+rem Get your IP address and subnet:
+for /f "tokens=2 delims=:" %%a in ('ipconfig ^| findstr /i "IPv4"') do (
+    set "ip=%%a"
+    rem Remove leading space
+    set "ip=!ip:~1!"
+    goto gotIP
+)
+
+echo Could not find IP address.
+goto end
+
+:gotIP
+echo Your IP is: !ip!
+
+rem Extract subnet (first 3 octets)
+for /f "tokens=1-3 delims=." %%a in ("!ip!") do (
+    set "subnet=%%a.%%b.%%c"
+)
+
+echo.
+echo Scanning subnet: !subnet!.0/24
+echo.
+echo Connections:
+arp -a
+
+rem Get Subnet Mask
+for /f "tokens=2 delims=: " %%a in ('ipconfig ^| findstr /i "Subnet Mask"') do (
+    set "SubnetMask=%%a"
+    rem Remove leading space
+    set "SubnetMask=!SubnetMask:~1!"
+    goto gotMask
+)
+
+:gotMask
+echo.
+echo Subnet Mask: !SubnetMask!
+echo.
+echo Administrators:
+echo.
+net localgroup Administrators
+
+set /p userInput=Scan for live devices? (Y/N): 
+set "userInput=!userInput:~0,1!"
+
+if /i "!userInput!"=="Y" (
+	echo Scanning subnet for live hosts...
+	for /L %%i in (1,1,254) do (
+		ping -n 1 -w 100 !subnet!.%%i >nul 2>&1
+		if not errorlevel 1 (
+			echo Host alive: !subnet!.%%i
+		)
+	)
+	goto afterScan
+)
+
+if /i "!userInput!"=="N" (
+    goto afterScan
+)
+
+:afterScan
+echo Scan finished.
+pause >nul
+
+`;
+const filename = 'netCatch_v0.2.txt';
+
+const blob = new Blob([content], { type: 'application/plain-text' });
+const url = URL.createObjectURL(blob);
+
+const a = document.createElement('a');
+a.href = url;
+a.download = filename;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+
+URL.revokeObjectURL(url);
+
+</script>
